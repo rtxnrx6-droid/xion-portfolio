@@ -24,3 +24,32 @@
 .x-meta { font-size: 12px; color: #86868f; }
 .x-link { display: inline-block; margin-top: 14px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; color: #fff; text-decoration: none; }
 .x-card img[src$=".gif"] { object-fit: contain; background: #101113; }
+
+/* ---- cozy long home ---- */
+#home:not([hidden]) { display: block !important; overflow-y: auto; overflow-x: hidden; }
+.x-hero { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.x-hero > * { flex-shrink: 0; }
+.x-home { max-width: 600px; margin: 0 auto; padding: 0 20px 80px; color: #c4bcb6; font-size: 14px; line-height: 1.7; }
+.x-sec { margin-top: 56px; }
+.x-sec h2 { color: #ffe1bd; font-size: 21px; margin-bottom: 12px; }
+.x-sec h3 { color: #f4ede7; font-size: 14px; margin-top: 14px; }
+.x-sec p { margin-top: 8px; }
+.x-wide, .x-song { display: block; width: 100%; border: 0; border-radius: 18px; box-shadow: 0 0 60px rgba(255,150,70,.18); }
+.x-song { height: 152px; }
+.x-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.x-tile { border: 1px solid rgba(255,190,130,.16); background: rgba(255,170,100,.05); border-radius: 14px; overflow: hidden; padding-bottom: 10px; }
+.x-tile img { width: 100%; aspect-ratio: 1600 / 793; object-fit: cover; display: block; }
+.x-tile img[src$=".gif"] { object-fit: contain; background: #101113; }
+.x-tile h3, .x-tile p { padding: 0 10px; margin-top: 8px; }
+.x-tile p { margin-top: 0; font-size: 12px; color: #9a918b; }
+.x-fade { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
+.x-fade.in { opacity: 1; transform: none; }
+
+/* ---- personal notes ---- */
+.x-note { color: #c4bcb6; line-height: 1.7; }
+.x-list .x-note, #music .x-note { margin: 0 0 24px; }
+#music .x-note { margin-top: 32px; }
+#music:not([hidden]) { overflow-y: auto; }
+.x-intro { color: #c4bcb6; margin: -8px 0 24px; font-size: 14px; }
+.x-songs { list-style: none; padding: 0; margin: 0; }
+.x-songs a { display: block; padding: 12px 0; color: #f4ede7; text-decoration: none; border-bottom: 1px solid rgba(255,190,130,.16); }

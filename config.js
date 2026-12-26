@@ -258,3 +258,22 @@ window.SITE_CONFIG = {
     }
   }
 };
+
+/* Your own words. Edit any line. */
+window.SITE_CONFIG.personal = {
+  sections: [
+    { title: "right now", text: ["I'm building Xreyox, my Discord bot, and its website. It's what I'm giving my time to these days."] },
+    { title: "when i'm playing", text: ["Minecraft and Roblox. But what I love most in Minecraft is an SMP with my friends, and a good round of PvP."] },
+    { title: "my kind of evening", text: ["A cup of coffee, a fully charged phone and a gaming session with my bros. Nothing fancy. Those are the evenings I actually enjoy."] }
+  ],
+  songsTitle: "songs i keep coming back to",
+  songs: ["Tadha", "Kasari · Yabesh Thapa", "Ishq Di Baajiyaan", "K Yo Maya Ho", "I Wanna Be Yours"],
+  songsNote: "Tadha comes first. Kasari is right behind it.",
+  songLinks: {
+    "Tadha": "38YODMSEAxrPePNDuLb0Qu",
+    "Kasari · Yabesh Thapa": "2rXfg1yLOb8tKgSM7Xj5UH",
+    "Ishq Di Baajiyaan": "6gHVMInOPMsA4ujf0nWHSt",
+    "K Yo Maya Ho": "27ejNnVdZ1RgjLtp2Jf0BD",
+    "I Wanna Be Yours": "5XeFesFbtLpXzIVDNQP22n"
+  }
+};
