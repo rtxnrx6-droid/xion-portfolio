@@ -56,3 +56,45 @@
     }
   })(0);
 })();
+
+/* Projects as a scrollable list instead of a one-at-a-time carousel. */
+(function () {
+  const panel = document.querySelector("#projects");
+  const projects = (window.SITE_CONFIG || {}).projects || [];
+  if (!panel || !projects.length) return;
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+  const list = el("div", "x-list");
+  list.appendChild(el("h2", "x-head", "projects"));
+
+  projects.forEach((p) => {
+    const card = el("article", "x-card");
+    const img = Object.assign(el("img"), { src: p.image, alt: p.title, loading: "lazy" });
+    const body = el("div", "x-body");
+    body.append(
+      el("h3", "", p.title),
+      el("p", "x-meta", [p.category, p.metric && p.metric + " " + p.metricLabel].filter(Boolean).join(" · ")),
+      el("p", "", p.description)
+    );
+    if (p.details) body.appendChild(el("p", "", p.details));
+    [["implemented", p.implemented], ["in progress", p.inProgress], ["planned", p.planned]].forEach(([name, items]) => {
+      if (items && items.length) body.appendChild(el("p", "x-meta", name + ": " + items.join(", ")));
+    });
+    const tags = el("div", "x-chips");
+    (p.tags || []).forEach((t) => tags.appendChild(el("span", "", t)));
+    body.appendChild(tags);
+    if (/^https:\/\//.test(p.url)) {
+      body.appendChild(Object.assign(el("a", "x-link", "visit website ↗"), { href: p.url, target: "_blank", rel: "noopener noreferrer" }));
+    }
+    card.append(img, body);
+    list.appendChild(card);
+  });
+
+  Array.from(panel.children).forEach((c) => (c.style.display = "none"));
+  panel.appendChild(list);
+})();

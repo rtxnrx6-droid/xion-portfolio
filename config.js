@@ -75,11 +75,24 @@ window.SITE_CONFIG = {
       tags: ["discord", "minecraft", "pvp", "events"]
     },
     {
+      id: "xreyox",
+      title: "Xreyox",
+      url: "https://xreyox-website.vercel.app/",
+      date: "my discord bot",
+      image: "xreyox.jpg",
+      category: "Discord bot",
+      description: "A single Discord bot for a whole server.",
+      details: "Covers moderation, security, economy, levelling, tickets and music.",
+      stats: [],
+      moreStats: [],
+      tags: ["discord", "moderation", "economy", "tickets", "music"]
+    },
+    {
       id: "valenca",
       title: "Valenca Bot",
       url: "",
       date: "in development",
-      image: "valenca.jpg",
+      image: "valenca.gif",
       category: "Discord bot development / automation",
       description:
         "A Discord bot project for gaming communities and competitive tierlist systems.",

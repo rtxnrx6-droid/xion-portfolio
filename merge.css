@@ -10,3 +10,17 @@
 .x-chips span { font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(167,139,250,.3); color: #cfc7f5; background: rgba(167,139,250,.07); }
 .profile-name { background: linear-gradient(90deg, #fff 30%, var(--x-cyan), var(--x-violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-reduced-motion: reduce) { #dots { display: none; } }
+
+/* ---- scrollable projects ---- */
+#projects:not([hidden]) { display: block !important; overflow-y: auto; }
+.x-list { max-width: 600px; margin: 0 auto; padding: 96px 20px 60px; }
+.x-head { font-size: 26px; margin-bottom: 18px; }
+.x-card { border: 1px solid rgba(255,255,255,.09); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.035); margin-bottom: 20px; transition: transform .3s, border-color .3s; }
+.x-card:hover { transform: translateY(-3px); border-color: rgba(167,139,250,.4); }
+.x-card img { display: block; width: 100%; aspect-ratio: 1600 / 793; object-fit: cover; }
+.x-body { padding: 16px; font-size: 14px; line-height: 1.6; color: #b9b9c0; }
+.x-body h3 { color: #fff; font-size: 18px; }
+.x-body p { margin-top: 8px; }
+.x-meta { font-size: 12px; color: #86868f; }
+.x-link { display: inline-block; margin-top: 14px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; color: #fff; text-decoration: none; }
+.x-card img[src$=".gif"] { object-fit: contain; background: #101113; }
