@@ -26,6 +26,12 @@ window.SITE_CONFIG = {
   },
 
   // `cover` is also the blurred background of the whole site.
+  // Home page extras: the typing line and the small tags.
+  extras: {
+    roles: ["Discord bot development", "Minecraft communities", "Server administration", "Web experiments"],
+    tech: ["JavaScript", "Node.js", "Discord.js", "MongoDB", "HTML", "CSS"]
+  },
+
   featuredTrack: {
     title: "",
     artist: "",

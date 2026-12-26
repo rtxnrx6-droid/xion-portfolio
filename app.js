@@ -1368,7 +1368,7 @@
     else showTab(TABS.indexOf(initialTab) >= 0 ? initialTab : "home");
     startClock();
     updateDiscordStatus();
-    setInterval(updateDiscordStatus, 20000);
+    setInterval(() => { if (!document.hidden) updateDiscordStatus(); }, 20000);
   }
 
   if (document.readyState === "loading") {

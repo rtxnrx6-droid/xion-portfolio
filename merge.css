@@ -1,0 +1,12 @@
+/* ---- lag fix that keeps every effect: draw the blurred backdrop on its own layer, once ---- */
+.ambient { transform: translateZ(0); contain: strict; }
+
+/* ---- from the second design: particles, typing line, tech chips, cyan accent ---- */
+:root { --x-cyan: #6ee7f9; --x-violet: #a78bfa; }
+#dots { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+.x-role { color: var(--x-cyan); font-size: 13px; min-height: 1.6em; margin: 14px 0 -6px; }
+.x-role::after { content: "|"; margin-left: 2px; opacity: .6; }
+.x-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.x-chips span { font-size: 11px; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(167,139,250,.3); color: #cfc7f5; background: rgba(167,139,250,.07); }
+.profile-name { background: linear-gradient(90deg, #fff 30%, var(--x-cyan), var(--x-violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { #dots { display: none; } }
