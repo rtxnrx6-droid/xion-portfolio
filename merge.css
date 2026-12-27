@@ -53,3 +53,12 @@
 .x-intro { color: #c4bcb6; margin: -8px 0 24px; font-size: 14px; }
 .x-songs { list-style: none; padding: 0; margin: 0; }
 .x-songs a { display: block; padding: 12px 0; color: #f4ede7; text-decoration: none; border-bottom: 1px solid rgba(255,190,130,.16); }
+
+/* ---- polish: one warm look on every tab ---- */
+.x-banner { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 18px; margin-bottom: 22px; box-shadow: 0 0 50px rgba(255,150,70,.16); }
+#music .x-banner, #journal .x-banner, #more .x-banner { margin-top: 8px; }
+.page-head h2, .x-head { color: #ffe1bd !important; }
+.x-home .x-note { margin-top: 18px; padding: 18px 20px; border: 1px solid rgba(255,190,130,.16); border-radius: 18px; background: linear-gradient(160deg, rgba(255,170,100,.09), rgba(255,170,100,.02)); }
+.x-home .x-note h2 { font-size: 18px; margin-bottom: 4px; }
+.x-grid .x-tile:first-child { grid-column: 1 / -1; }
+.journal-card, .more-tile, .x-card { border-color: rgba(255,190,130,.2) !important; }

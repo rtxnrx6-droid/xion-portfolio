@@ -218,3 +218,22 @@
   const music = document.querySelector("#music .tab-inner");
   if (music) music.appendChild(songs());
 })();
+
+/* Polish pass: warm banners on every tab, a tidier home, a journal with real words. */
+(function () {
+  const banner = (parent, src) => {
+    if (!parent) return;
+    const img = Object.assign(document.createElement("img"), { src, alt: "", className: "x-banner", loading: "lazy" });
+    parent.prepend(img);
+  };
+  banner(document.querySelector("#projects .x-list"), "experiments.jpg");
+  banner(document.querySelector("#music .tab-inner"), "cozy.jpg");
+  banner(document.querySelector("#journal .tab-inner"), "cozy.jpg");
+  banner(document.querySelector("#more .tab-inner"), "experiments.jpg");
+
+  /* skills already live under More, so home no longer repeats them */
+  document.querySelectorAll("#home .x-sec").forEach((s) => {
+    const h = s.querySelector("h2");
+    if (h && h.textContent === "what i use and explore") s.remove();
+  });
+})();

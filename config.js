@@ -151,37 +151,37 @@ window.SITE_CONFIG = {
   // Write paragraphs in `content`, then set `category`, `dateLabel` and `date`.
   journal: {
     title: "journal",
-    subtitle: "notes in progress. nothing is published yet",
+    subtitle: "little notes from me",
     posts: [
       {
-        id: "communities",
-        title: "Building and managing online communities",
+        id: "evening",
+        title: "My kind of evening",
         date: "",
-        dateLabel: "draft",
-        category: "unpublished",
-        cover: "",
-        excerpt: "A planned piece on staff, structure and engagement.",
-        content: []
+        dateLabel: "note",
+        category: "life",
+        cover: "cozy.jpg",
+        excerpt: "Coffee, a charged phone and my bros.",
+        content: ["A cup of coffee, a fully charged phone and a gaming session with my bros. Nothing fancy. Those are the evenings I actually enjoy."]
       },
       {
-        id: "valenca",
-        title: "Developing Valenca Bot",
+        id: "xreyox",
+        title: "What I'm building right now",
         date: "",
-        dateLabel: "draft",
-        category: "unpublished",
-        cover: "",
-        excerpt: "A planned piece on tierlist queues and results.",
-        content: []
+        dateLabel: "note",
+        category: "projects",
+        cover: "xreyox.jpg",
+        excerpt: "Xreyox, my Discord bot, and its website.",
+        content: ["I'm building Xreyox, my Discord bot, and its website. It's what I'm giving my time to these days."]
       },
       {
-        id: "servers",
-        title: "Minecraft server experiments",
+        id: "playing",
+        title: "When I'm playing",
         date: "",
-        dateLabel: "draft",
-        category: "unpublished",
-        cover: "",
-        excerpt: "A planned place for notes on configuration and balancing.",
-        content: []
+        dateLabel: "note",
+        category: "games",
+        cover: "servers.jpg",
+        excerpt: "Minecraft, Roblox, SMPs and PvP.",
+        content: ["Minecraft and Roblox. But what I love most in Minecraft is an SMP with my friends, and a good round of PvP."]
       }
     ]
   },
