@@ -62,3 +62,111 @@
 .x-home .x-note h2 { font-size: 18px; margin-bottom: 4px; }
 .x-grid .x-tile:first-child { grid-column: 1 / -1; }
 .journal-card, .more-tile, .x-card { border-color: rgba(255,190,130,.2) !important; }
+
+/* ---- gentle always-on motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .x-banner, .x-wide { animation: x-drift 14s ease-in-out infinite alternate; }
+  #home .avatar { animation: x-float 4s ease-in-out infinite alternate; }
+  .x-tile:active, .x-card:active, .x-link:active, .x-songs a:active { transform: scale(.97); }
+  .x-songs a, .x-link { transition: transform .2s; }
+}
+@keyframes x-drift { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes x-float { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+
+/* ---- heavenly sky: gradients only, moved with transform and opacity ---- */
+#dots { opacity: .9; }
+#sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; contain: strict; }
+#sky i { position: absolute; display: block; }
+#sky .rays { left: 50%; top: -75vmax; width: 150vmax; height: 150vmax; margin-left: -75vmax; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,232,190,.1) 0 4deg, transparent 9deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000, transparent 85%); mask: radial-gradient(closest-side, #000, transparent 85%); }
+#sky .aura { width: 130vw; height: 60vh; border-radius: 50%; }
+#sky .a1 { left: -50vw; top: -10vh; background: radial-gradient(closest-side, rgba(167,139,250,.32), transparent); }
+#sky .a2 { right: -55vw; top: 40vh; background: radial-gradient(closest-side, rgba(255,160,190,.24), transparent); }
+#sky .cloud { width: 180vw; height: 34vh; bottom: -12vh; left: -40vw;
+  background: radial-gradient(closest-side, rgba(255,226,210,.2), transparent) 0 40% / 55% 100% no-repeat,
+    radial-gradient(closest-side, rgba(210,200,255,.18), transparent) 55% 70% / 60% 100% no-repeat,
+    radial-gradient(closest-side, rgba(255,240,225,.16), transparent) 100% 30% / 50% 90% no-repeat; }
+#sky .c2 { bottom: -6vh; opacity: .6; transform: scaleX(-1); }
+.profile-name, .x-sec h2, .page-head h2, .x-head { text-shadow: 0 0 18px rgba(255,220,180,.35); }
+.profile-name { text-shadow: none; filter: drop-shadow(0 0 10px rgba(190,170,255,.5)); }
+#home .avatar { box-shadow: 0 0 0 3px rgba(255,232,200,.55), 0 0 30px 8px rgba(255,200,160,.35); }
+.x-card, .x-tile, .x-home .x-note, .journal-card, .more-tile { box-shadow: inset 0 1px 0 rgba(255,240,220,.14), 0 8px 34px rgba(170,130,255,.12); }
+@media (prefers-reduced-motion: no-preference) {
+  #sky .rays { animation: x-turn 90s linear infinite; }
+  #sky .a1 { animation: x-sway 16s ease-in-out infinite alternate; }
+  #sky .a2 { animation: x-sway 21s ease-in-out infinite alternate-reverse; }
+  #sky .c1 { animation: x-cloud 38s ease-in-out infinite alternate; }
+}
+@keyframes x-turn { to { transform: rotate(360deg); } }
+@keyframes x-sway { from { transform: translate(0,0); } to { transform: translate(14vw, 8vh); } }
+@keyframes x-cloud { from { transform: translateX(-8vw); } to { transform: translateX(12vw); } }
+
+/* god rays: two beam fans from one light source, swaying against each other */
+#sky .sun { left: 50%; top: -30vmax; width: 60vmax; height: 60vmax; margin-left: -30vmax;
+  background: radial-gradient(closest-side, rgba(255,244,214,.55), rgba(255,205,150,.18) 50%, transparent); }
+#sky .rays { top: -130vmax; width: 260vmax; height: 260vmax; margin-left: -130vmax;
+  background: repeating-conic-gradient(from 3deg, transparent 0 5deg, rgba(255,230,180,.22) 9deg, transparent 13deg 21deg); }
+#sky .rays.r2 { opacity: .7;
+  background: repeating-conic-gradient(from 11deg, transparent 0 9deg, rgba(255,214,190,.16) 12deg, transparent 15deg 31deg); }
+@media (prefers-reduced-motion: no-preference) {
+  #sky .rays { animation: x-beam 11s ease-in-out infinite alternate; }
+  #sky .rays.r2 { animation: x-beam 17s ease-in-out infinite alternate-reverse; }
+  #sky .sun { animation: x-glow 7s ease-in-out infinite alternate; }
+}
+@keyframes x-beam { from { transform: rotate(-7deg); opacity: .65; } to { transform: rotate(7deg); opacity: 1; } }
+@keyframes x-glow { from { opacity: .7; transform: scale(.95); } to { opacity: 1; transform: scale(1.08); } }
+
+/* ---- time of day ---- */
+body[data-sky="day"] #sky .sun { background: radial-gradient(closest-side, rgba(255,252,235,.6), rgba(170,215,255,.22) 50%, transparent); }
+body[data-sky="day"] #sky .a1 { background: radial-gradient(closest-side, rgba(120,190,255,.34), transparent); }
+body[data-sky="sunset"] #sky .sun { background: radial-gradient(closest-side, rgba(255,205,140,.65), rgba(255,110,90,.25) 50%, transparent); }
+body[data-sky="sunset"] #sky .a1 { background: radial-gradient(closest-side, rgba(255,120,100,.3), transparent); }
+body[data-sky="night"] #sky .sun { background: radial-gradient(closest-side, rgba(220,232,255,.45), rgba(120,150,255,.16) 50%, transparent); }
+body[data-sky="night"] #sky .a1 { background: radial-gradient(closest-side, rgba(80,110,255,.3), transparent); }
+body[data-sky="night"] #sky .a2 { background: radial-gradient(closest-side, rgba(130,90,230,.24), transparent); }
+body[data-sky="night"] #sky .rays { background: repeating-conic-gradient(from 3deg, transparent 0 5deg, rgba(195,212,255,.16) 9deg, transparent 13deg 21deg); }
+body[data-sky="night"] #sky .cloud { opacity: .45; }
+#sky .stars, #sky .shoot { display: none; }
+body[data-sky="night"] #sky .stars { display: block; inset: 0; }
+#sky .stars b { position: absolute; border-radius: 50%; background: #eef2ff; box-shadow: 0 0 6px 1px rgba(200,215,255,.7); }
+#sky .shoot { left: 80%; top: 12%; width: 110px; height: 2px; opacity: 0; transform: rotate(-32deg);
+  background: linear-gradient(90deg, #fff, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  #sky .stars { animation: x-twinkle 3.5s ease-in-out infinite alternate; }
+  #sky .stars.s2 { animation-delay: -3.5s; animation-duration: 4.7s; }
+  body[data-sky="night"] #sky .shoot { display: block; animation: x-shoot 9s linear infinite; }
+}
+@keyframes x-twinkle { from { opacity: .25; transform: translateY(0); } to { opacity: 1; transform: translateY(-6px); } }
+@keyframes x-shoot { 0%, 86% { opacity: 0; transform: translate(0,0) rotate(-32deg); } 88% { opacity: 1; }
+  97% { opacity: 0; transform: translate(-62vw, 39vw) rotate(-32deg); } 100% { opacity: 0; } }
+
+/* live song */
+.x-live { display: flex; gap: 14px; align-items: center; padding: 14px; margin-bottom: 20px; border-radius: 18px; text-decoration: none; color: inherit;
+  background: rgba(30,26,40,.55); box-shadow: inset 0 1px 0 rgba(255,240,220,.14), 0 8px 34px rgba(170,130,255,.16); }
+.x-live[hidden], .x-live .bar[hidden] { display: none; }
+.x-live img { width: 68px; height: 68px; border-radius: 12px; object-fit: cover; }
+.x-live > span { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.x-live small, .x-live em { font-style: normal; opacity: .65; font-size: 12px; }
+.x-live strong, .x-live em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-live .bar { display: block; height: 3px; margin-top: 5px; background: rgba(255,255,255,.15); border-radius: 3px; overflow: hidden; }
+.x-live .bar i { display: block; height: 100%; background: #ffd6a5; transform: scaleX(0); transform-origin: left; }
+
+/* pixel hearts */
+.x-heart { position: fixed; z-index: 999; width: 21px; height: 18px; pointer-events: none; background: #ff5d73;
+  clip-path: polygon(14% 0,43% 0,43% 17%,57% 17%,57% 0,86% 0,86% 17%,100% 17%,100% 50%,86% 50%,86% 67%,71% 67%,71% 83%,57% 83%,57% 100%,43% 100%,43% 83%,29% 83%,29% 67%,14% 67%,14% 50%,0 50%,0 17%,14% 17%); }
+#profile-avatar { -webkit-tap-highlight-color: transparent; }
+
+/* note box */
+.x-guest { display: grid; gap: 10px; }
+.x-guest input, .x-guest textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: inherit; padding: 12px;
+  border-radius: 12px; border: 1px solid rgba(255,232,200,.22); background: rgba(20,18,28,.55); resize: vertical; }
+.x-guest button { justify-self: start; font: inherit; padding: 11px 20px; border-radius: 12px; border: 0; background: #ffe1bd; color: #241a14; cursor: pointer; }
+
+/* cards grow in step with the finger, where the browser supports it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .x-card, .x-tile, .journal-card, .more-tile { animation: x-reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes x-reveal { from { transform: translateY(28px) scale(.94); } to { transform: none; } }
